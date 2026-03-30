@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0e0e0e;
+        }
+        .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary-container": "#00fd87",
+                "surface-container-high": "#201f1f",
+                "surface-variant": "#262626",
+                "outline-variant": "#484847",
+                "on-surface": "#ffffff",
+                "surface-container": "#1a1919",
+                "background": "#0e0e0e",
+                "primary": "#a4ffb9",
+                "on-surface-variant": "#adaaaa",
+                "surface-container-low": "#131313",
+                "surface-container-highest": "#262626",
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"],
+                "mono": ["JetBrains Mono"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface overflow-hidden">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col bg-[#1a1919] dark:bg-[#1a1919] border-r border-transparent">
+<div class="p-8">
+<h1 class="font-mono text-xl tracking-tighter text-white font-bold">
+<span class="text-white">Shrink</span><span class="text-[#00fd87]">Cast</span>
+</h1>
+<p class="text-on-surface-variant text-[10px] uppercase tracking-widest mt-1">Kinetic Lab v1.0</p>
+</div>
+<nav class="flex-1 mt-4">
+<!-- Home (Inactive) -->
+<a class="flex items-center gap-3 px-6 py-4 text-[#adaaaa] hover:text-white hover:bg-[#0e0e0e] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label">Home</span>
+</a>
+<!-- History (Active) -->
+<a class="flex items-center gap-3 px-6 py-4 text-[#00fd87] border-r-2 border-[#00fd87] bg-[#0e0e0e] font-bold transition-transform active:scale-[0.98]" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label">History</span>
+</a>
+<!-- Settings (Inactive) -->
+<a class="flex items-center gap-3 px-6 py-4 text-[#adaaaa] hover:text-white hover:bg-[#0e0e0e] transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label">Settings</span>
+</a>
+</nav>
+<div class="p-6 mt-auto">
+<div class="bg-surface-container-low p-4 rounded-xl border border-outline-variant/30">
+<p class="text-[10px] text-on-surface-variant mb-2 font-mono uppercase">System Status</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-xs font-mono text-primary">Engine Ready</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopAppBar (Shared Component) -->
+<header class="fixed top-0 right-0 h-16 flex justify-between items-center w-full px-8 ml-64 bg-[#0e0e0e] dark:bg-[#0e0e0e] backdrop-blur-md bg-opacity-60 z-10" style="left: 16rem; width: calc(100% - 16rem);">
+<div class="flex items-center gap-4">
+<span class="text-on-surface-variant font-mono text-xs tracking-widest">SESSION_ID: 8829-X</span>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-[#adaaaa] hover:text-white transition-colors active:opacity-80">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-[#adaaaa] hover:text-white transition-colors active:opacity-80">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 h-screen flex flex-col items-center justify-center p-12 bg-background relative overflow-hidden">
+<!-- Abstract Background Accent -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary-container/5 rounded-full blur-[120px] pointer-events-none"></div>
+<section class="relative z-10 w-full max-w-2xl">
+<!-- Header Text -->
+<div class="mb-8 text-center">
+<h2 class="font-headline text-4xl font-bold tracking-tight text-white mb-2">Compression Complete</h2>
+<p class="text-on-surface-variant font-body">Your file has been optimized with kinetic precision.</p>
+</div>
+<!-- Central Results Summary Card -->
+<div class="bg-[#1a1a1a] border border-[#2a2a2a] rounded-[8px] p-10 relative overflow-hidden group">
+<!-- Glowing corner accent -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[40px] opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<!-- Left: Stats Data -->
+<div class="space-y-8">
+<div>
+<p class="text-[10px] font-mono text-on-surface-variant uppercase tracking-[0.2em] mb-3">Input Metadata</p>
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-2">
+<span class="text-on-surface font-body text-sm">Original Size</span>
+<span class="font-mono text-lg text-white font-medium">1.2 GB</span>
+</div>
+</div>
+<div>
+<p class="text-[10px] font-mono text-on-surface-variant uppercase tracking-[0.2em] mb-3">Output Result</p>
+<div class="flex justify-between items-end border-b border-primary/30 pb-2">
+<span class="text-on-surface font-body text-sm">Compressed Size</span>
+<span class="font-mono text-lg text-primary font-bold">450 MB</span>
+</div>
+</div>
+<div class="pt-4">
+<button class="w-full h-12 bg-primary-container text-on-primary-container rounded-xl font-body font-bold text-sm flex items-center justify-center gap-2 hover:brightness-110 transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+                                Open output folder
+                            </button>
+</div>
+</div>
+<!-- Right: Reduction Visualization -->
+<div class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-xl border border-outline-variant/10">
+<p class="text-[10px] font-mono text-on-surface-variant uppercase tracking-[0.2em] mb-4">Space Saved</p>
+<div class="relative flex items-center justify-center">
+<!-- Circular Progress Simulation -->
+<svg class="w-40 h-40 transform -rotate-90">
+<circle class="text-outline-variant/20" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-[#00fd87]" cx="80" cy="80" fill="transparent" r="70" stroke="currentColor" stroke-dasharray="440" stroke-dashoffset="167.2" stroke-width="4" style="filter: drop-shadow(0 0 8px rgba(0, 253, 135, 0.3));"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-mono text-5xl font-bold text-[#00fd87]">+62%</span>
+</div>
+</div>
+<div class="mt-6 flex flex-col items-center">
+<span class="text-[11px] font-mono text-on-surface-variant">OPTIMIZATION_LEVEL: HIGH</span>
+<div class="flex gap-1 mt-2">
+<div class="w-1.5 h-1.5 bg-primary"></div>
+<div class="w-1.5 h-1.5 bg-primary"></div>
+<div class="w-1.5 h-1.5 bg-primary"></div>
+<div class="w-1.5 h-1.5 bg-outline-variant/30"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Tagline -->
+<div class="mt-12 text-center">
+<p class="text-on-surface-variant/40 font-mono text-[10px] uppercase tracking-[0.3em]">
+                    Compressed by ShrinkCast
+                </p>
+</div>
+</section>
+<!-- Secondary Actions / Results List Grid -->
+<div class="mt-12 w-full max-w-4xl grid grid-cols-3 gap-6 opacity-60 hover:opacity-100 transition-opacity duration-500">
+<div class="bg-surface-container p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-3">
+<span class="material-symbols-outlined text-primary">speed</span>
+<div>
+<p class="text-xs font-mono text-on-surface-variant uppercase">Time Elapsed</p>
+<p class="font-mono text-white">00:04:12</p>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-3">
+<span class="material-symbols-outlined text-primary">high_quality</span>
+<div>
+<p class="text-xs font-mono text-on-surface-variant uppercase">SSIM Score</p>
+<p class="font-mono text-white">0.9984</p>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-lg border border-outline-variant/10 flex flex-col gap-3">
+<span class="material-symbols-outlined text-primary">bolt</span>
+<div>
+<p class="text-xs font-mono text-on-surface-variant uppercase">Engine Mode</p>
+<p class="font-mono text-white">GPU_ACCEL</p>
+</div>
+</div>
+</div>
+</main>
+</body></html>
